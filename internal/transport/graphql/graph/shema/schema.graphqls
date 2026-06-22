@@ -1,0 +1,20 @@
+scalar Time
+
+type Query {
+    getPost(id: Int!): Post
+    getPostsList(limit: Int! = 10, offset: Int! = 0): [Post!]!
+
+    getComment(id: Int!): Comment
+    getComments(ids: [Int!]!): [Comment!]!
+}
+
+type Mutation {
+    setCommentsEnabled(postId: Int!, enabled: Boolean!): Boolean!
+
+    createComment(postId: Int!, parentId: Int, text: String!): Comment!
+    createPost(input: NewPostInput!): Post!
+}
+
+type Subscription {
+    commentAdded(postId: Int!): Comment!
+}

@@ -1,0 +1,18 @@
+type Post {
+    id: Int!
+    authorId: Int!
+    title: String!
+    content: String!
+    commentsEnabled: Boolean!
+    createdAt: Time!
+    updatedAt: Time!
+
+    comments(limit: Int! = 10, offset: Int! = 0): [Comment!]!
+}
+
+input NewPostInput {
+    authorId: Int!
+    title: String!
+    content: String!
+    commentsEnable: Boolean!
+}

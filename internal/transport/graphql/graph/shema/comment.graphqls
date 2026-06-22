@@ -1,0 +1,11 @@
+type Comment {
+    id: Int!
+    postId: Int!
+    parentId: Int
+    text: String!
+
+    createdAt: Time!
+    updatedAt: Time!
+
+    replies(limit: Int! = 10, offset: Int! = 0): [Comment!]!
+}
